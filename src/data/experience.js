@@ -17,7 +17,7 @@ export const EXPERIENCE = [
     sub: "Dr. Balasubramanian P",
     points: [
       "First-authored an intrusion-detection study on 2.54M UNSW-NB15 records; paper accepted at ICTCS 2026 (Springer LNNS)",
-      "Built reproducible preprocessing, training and evaluation pipelines with feature selection, PCA and SMOTE-based resampling",
+      "Found that an earlier pipeline leaked test data into preprocessing, inflating scores by up to ~7.5 points; rebuilt it leakage-free with 77 regression tests",
     ],
     link: "/projects/network-intrusion-detection-under-class-imbalance",
   },
