@@ -16,7 +16,7 @@ export const PROJECTS = [
     abbr: "TR",
     cardLine: "Backend that turns GitHub activity into structured data",
     cardRole: "Solo — design, backend and deployment",
-    cardProof: "66+ live GitHub events synced end to end",
+    cardProof: "679 tests at 95% coverage, against real PostgreSQL",
     accent: "brass",
     year: "2026",
     kind: "project",
@@ -27,10 +27,10 @@ export const PROJECTS = [
       "Backend that syncs a developer's GitHub activity into structured, queryable data.",
     role: "Solo project — design, backend and deployment",
     team: "Solo",
-    stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "GitHub API", "OAuth", "Docker"],
+    stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "GitHub API", "OAuth", "Docker", "GitHub Actions"],
     proof: [
-      "66+ live GitHub events synced in end-to-end testing",
-      "Dockerized and deployed",
+      "679 tests at 95% coverage, run against real PostgreSQL",
+      "Repeated syncs never create duplicate rows (enforced by a test)",
     ],
 
     summary:
@@ -42,6 +42,8 @@ export const PROJECTS = [
       "Modelled developers, repositories and activity as relational data in PostgreSQL with SQLAlchemy and Alembic",
       "Made synchronization deterministic and idempotent, so repeated syncs never create duplicate records",
       "Moved GitHub synchronization out of the request path into background processing",
+      "Added deep sync: commits and changed files, pull requests and reviews, and dependency manifests, within a GitHub rate-limit budget",
+      "Made Alembic the only owner of the schema, with a restricted runtime database role; CI lints, tests, migrates and then deploys to Render",
       "Validated end-to-end sync against live GitHub data with automated tests; containerized and deployed with Docker",
     ],
     architecture:
@@ -55,9 +57,10 @@ export const PROJECTS = [
       "Separated raw GitHub activity from higher-level developer insights so future intelligence features can operate over normalized data rather than directly against the GitHub API",
     ],
     results: [
-      "66+ GitHub events processed during live end-to-end testing",
-      "Deterministic mock and live GitHub end-to-end workflows validated",
-      "FastAPI backend and frontend deployed",
+      "679 tests passing at 95% line coverage, run against real PostgreSQL",
+      "Repeated syncs produce zero duplicate rows, enforced by an idempotency test",
+      "Deep sync of commits, pull requests, reviews and dependency manifests",
+      "CI runs ruff, pytest, the TypeScript typecheck and build, then migrates and deploys",
     ],
 
     solution:
@@ -97,7 +100,7 @@ export const PROJECTS = [
     abbr: "NB",
     cardLine: "Adaptive support platform for neurodivergent users",
     cardRole: "Architected and built the adaptive engine · team of 4",
-    cardProof: "1,054 / 1,059 automated tests passing",
+    cardProof: "1,416 / 1,416 automated tests passing",
     accent: "teal",
     year: "2026",
     kind: "project",
@@ -110,7 +113,7 @@ export const PROJECTS = [
     team: "Team of 4",
     stack: ["TypeScript", "React", "Supabase", "PostgreSQL"],
     proof: [
-      "1,054 / 1,059 automated tests passing across 118 files",
+      "1,416 / 1,416 automated tests passing across 141 files",
       "Runner-Up — Girlathon 4.0 (2026)",
     ],
 
@@ -123,6 +126,7 @@ export const PROJECTS = [
       "Hardened it for production: evidence-gated decisions, hysteresis for temporal stability, guarded UI execution, learning from adaptation feedback, and per-user persistent personalization",
       "Connected 11 condition modules to the central engine so every module adapts through one shared runtime",
       "Led the ASD module (conversation assistance, scenario generator) and built the Anxiety module",
+      "Built an offline evaluation with simulated users and pass criteria fixed in advance, then redesigned strategy selection against it",
       "Integrated and released the team's work: merged pull requests to main, fixed production issues, and handled a rollback and redeploy",
     ],
     architecture:
@@ -135,7 +139,8 @@ export const PROJECTS = [
       "Used shared adaptive runtime components across condition-specific support modules to reduce duplicated adaptation logic and maintain a consistent architecture",
     ],
     results: [
-      "1,054 / 1,059 frontend tests passing across 118 test files",
+      "1,416 / 1,416 tests passing across 141 test files; 612 of them cover the adaptive engine",
+      "Offline evaluation on 500 simulated users per scenario: in a stress test where the fixed rules pick the wrong option, helpful suggestions rose from 13.0% (previous engine) to 47.1%, at a cost of at most 0.2 points where the rules were already right",
       "11 condition modules connected to the central adaptive engine",
       "9 condition entries registered, with substantive support implemented across the major condition modules",
       "4 adaptive anxiety intervention types implemented",
@@ -188,7 +193,7 @@ export const PROJECTS = [
     team: "Team of 3",
     stack: ["Express.js", "Ollama (Phi-3 Mini)", "SSE", "Supabase", "Docker", "React"],
     proof: [
-      "Fuzzy Q&A matching: 97.2% accuracy on 144 test queries, 0 false positives",
+      "Fuzzy Q&A matching: correct replies rose from 25.7% to 97.9% on 187 altered questions",
       "Runner-Up — Girlathon 2025",
     ],
 
@@ -199,7 +204,7 @@ export const PROJECTS = [
     built: [
       "Built the Express.js backend and chat API: Phi-3 Mini runs locally through Ollama, with responses streamed over Server-Sent Events — no hosted AI provider needed",
       "Wrote the content-safety logic (content checks, ML analysis, takedown checks, in-app warnings), the takedown-request flow and the legal-complaint generator",
-      "Made chat work without a model: built-in safety Q&A answered before the model, matched with fuzzy matching, plus a benchmark script — it recovered 96% of the queries the baseline missed",
+      "Made chat work without a model: built-in safety Q&A answered before the model, matched with fuzzy matching, plus a benchmark of 187 altered questions and 30 negative cases that drove the fixes",
       "Deployed it: Docker, backend on Railway, frontend on Vercel; fixed production streaming (proxy buffering, duplicate headers, friendly errors when the model fails)",
     ],
     architecture:
@@ -207,7 +212,7 @@ export const PROJECTS = [
     engineeringDecisions: [
       "Designed the application around anonymous-first access so core safety workflows do not require authentication",
       "Implemented client-side LSB steganographic watermark embedding and extraction without requiring a server",
-      "Built fuzzy matching for hardcoded safety Q&A using string similarity, with a benchmark script to measure recovery under perturbed queries",
+      "Built fuzzy matching for hardcoded safety Q&A using string similarity, with a benchmark that measures it on altered questions and on unrelated and near-miss questions",
       "Used Server-Sent Events to stream conversational responses incrementally from the chat backend",
       "Added a layered content-trust engine combining deterministic content checks with browser-based toxicity analysis",
       "Stored Silent SOS evidence locally in the browser rather than transmitting it to a backend",
@@ -215,8 +220,8 @@ export const PROJECTS = [
       "Supported bilingual complaint-generation templates for English and Hindi",
     ],
     results: [
-      "Fuzzy Q&A matching: 97.2% accuracy on a 144-case test set, zero false positives",
-      "Recovered 96% of the perturbed queries the baseline matcher missed",
+      "Fuzzy Q&A matching: 97.9% correct on 187 altered questions (183/187), up from 25.7% with exact matching, and no wrong replies",
+      "Negative cases: 0 of 15 unrelated questions matched; 3 of 15 near-miss questions still trigger a canned reply",
       "3 AI/ML integrations: Phi-3, SigLIP, and TensorFlow.js toxicity",
       "Runner-Up — Girlathon 2025",
     ],
@@ -302,6 +307,7 @@ export const PROJECTS = [
       "Combined Mutual Information feature selection (top 15 features, computed per training fold) with standard scaling and PCA retaining 95% of variance",
       "Compared two training-only balancing strategies — SMOTE and Random Under-Sampling + KMeansSMOTE — across 7 classical and deep learning models",
       "Ran ablations over six preprocessing configurations to separate the effects of MI, PCA and balancing",
+      "Found that an earlier version fitted scaling and PCA on the full dataset before the split, inflating scores by up to ~7.5 points (XGBoost fell from 98.70% to 91.22% once fixed); rebuilt it leakage-free and added 77 regression tests",
     ],
     architecture:
       "UNSW-NB15 (2.54M records) → Cleaning & categorical encoding → Stratified 80:20 split → MI feature selection (top 15, per training fold) → StandardScaler → PCA (95% variance) → Training-only balancing (SMOTE or RUS + KMeansSMOTE) → Models (HGB, Logistic Regression, XGBoost, DNN, LSTM, BiLSTM, shared-feature BiLSTM) → 5-fold stratified cross-validation + held-out test evaluation.",
@@ -318,6 +324,7 @@ export const PROJECTS = [
       "HGB with RUS + KMeansSMOTE: 96.29% accuracy, 96.93% F1, 99.76% AUC",
       "Evaluated 7 models across two balancing strategies and six ablation configurations",
       "Paper accepted for oral presentation — ICTCS 2026 (Springer LNNS)",
+      "77 tests guard the pipeline against leakage (scaler, PCA and feature selection fitted on training folds only)",
     ],
 
     solution:

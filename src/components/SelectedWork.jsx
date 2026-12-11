@@ -122,7 +122,8 @@ function NeuroBridge() {
           </Contribution>
           <Evidence
             items={[
-              ["1,054 / 1,059", "frontend tests passing across 118 files (whole project)"],
+              ["13.0% → 47.1%", "helpful suggestions in a simulated-user stress test after I redesigned strategy selection"],
+              ["1,416 / 1,416", "tests passing across 141 files (whole project; 612 on the engine)"],
               ["Runner-Up", "Girlathon 4.0, 2026 (team)"],
             ]}
           />
@@ -165,13 +166,13 @@ function Trace() {
           </Contribution>
           <Evidence
             items={[
-              ["66+", "live GitHub events synced in end-to-end testing"],
-              ["Deployed", "FastAPI backend and frontend, Dockerized"],
+              ["679 tests", "at 95% coverage, run against real PostgreSQL"],
+              ["0 duplicates", "across repeated syncs, enforced by a test"],
             ]}
           />
           <Details
             rows={[
-              ["In progress", "Deeper developer-intelligence pipelines and additional event-driven infrastructure"],
+              ["In progress", "Deeper developer-intelligence analysis over the synced commits, pull requests and dependencies"],
               ["Stack", p.stack.join(" · "), true],
             ]}
           />
@@ -221,8 +222,9 @@ function IdsResearch() {
             </p>
           </div>
           <Contribution>
-            First author — built the leakage-controlled pipeline, compared two training-only balancing
-            strategies across 7 models, and ran the ablations.
+            First author — found and fixed a leak that had inflated earlier scores by up to ~7.5 points,
+            rebuilt the pipeline leakage-free with 77 regression tests, compared two training-only
+            balancing strategies across 7 models, and ran the ablations.
           </Contribution>
         </div>
 
@@ -278,7 +280,7 @@ const OVERVIEW = [
     name: <>Neuro<em>Bridge</em></>, plain: "NeuroBridge",
     rows: [
       ["My part", "Designed and built the adaptive engine; led the ASD and Anxiety modules"],
-      ["Proof", "1,054 / 1,059 frontend tests passing (whole project) · Runner-Up, Girlathon 4.0 (team)"],
+      ["Proof", "Simulated-user eval: helpful suggestions 13.0% → 47.1% · 1,416 tests passing · Runner-Up, Girlathon 4.0 (team)"],
     ],
   },
   {
@@ -286,7 +288,7 @@ const OVERVIEW = [
     name: <>TRA<em>CE</em></>, plain: "TRACE",
     rows: [
       ["My part", "Solo — design, backend and deployment"],
-      ["Proof", "66+ live GitHub events synced end to end · backend and frontend deployed"],
+      ["Proof", "679 tests at 95% coverage · idempotent sync, 0 duplicate rows · CI deploys to Render"],
     ],
   },
   {

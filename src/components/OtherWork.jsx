@@ -10,8 +10,8 @@ const ROWS = [
     name: "VantaAI",
     meta: `${vanta.year} · ${vanta.team.toLowerCase()}`,
     part: vanta.role,
-    figure: "97.2%",
-    caption: "fuzzy Q&A matching accuracy on 144 test queries, 0 false positives",
+    figure: "25.7% → 97.9%",
+    caption: "correct replies on 187 altered safety questions, after fuzzy matching (no wrong replies)",
   },
   {
     p: reid,
