@@ -48,7 +48,7 @@ export default function Masthead() {
             Backend-focused engineer building reliable APIs and data pipelines with Python, FastAPI,
             PostgreSQL and Docker — <em>with applied ML when the problem calls for it.</em>
           </p>
-          <p className="mast__sub">{PROFILE.highlights[0]}.</p>
+          <p className="mast__sub">{PROFILE.highlights.join(" · ")}.</p>
 
           <div className="actions">
             <a className="btn btn--primary" href={`mailto:${PROFILE.email}`}>Get in touch</a>

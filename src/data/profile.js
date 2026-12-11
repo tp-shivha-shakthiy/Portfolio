@@ -14,7 +14,11 @@ export const PROFILE = {
   // TODO(owner): one line on what I am building now — not shown until confirmed
   now: null,
   // Short, verifiable highlights shown under the hero bio
-  highlights: ["First-author paper, ICTCS 2026 (Springer LNNS)"],
+  // Merged-PR count from GitHub search (author, is:merged), checked Dec 2026
+  highlights: [
+    "First-author paper, ICTCS 2026 (Springer LNNS)",
+    "170+ merged pull requests across 15 repositories",
+  ],
   resumeSubject: "Résumé request — [Company]",
 };
 
@@ -37,7 +41,8 @@ export const ABOUT = [
 export const SKILLS = [
   ["Languages", "Python · C++ · TypeScript · JavaScript · SQL"],
   ["Backend", "FastAPI · Express.js · REST APIs · async I/O · OAuth · SSE · SQLAlchemy"],
-  ["Data", "PostgreSQL · Supabase · SQLite"],
+  ["Data", "PostgreSQL · Alembic · Supabase · SQLite"],
+  ["Testing & CI", "pytest · Vitest · GitHub Actions · ruff"],
   ["Tools", "Docker · Git · Linux · Render · Vercel"],
   ["AI / ML", "PyTorch · scikit-learn · XGBoost · Ollama"],
   ["Frontend", "React"],
